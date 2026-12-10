@@ -3,10 +3,41 @@
         Employees
     </h1>
     <p class="mt-1 text-sm text-slate-600">
-        {{ dataSource.data.length }} employees
+        {{ dataSource.data.length }} {{ dataSource.data.length === 1 ? 'employee' : 'employees' }}
     </p>
     <div class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div class="overflow-x-auto">
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 px-4">
+                <label class="grid gap-1 text-sm font-medium text-slate-700">
+                    Name
+                    <input
+                        #nameInput
+                        type="search"
+                        placeholder="Search by name"
+                        class="rounded-lg border border-slate-400 bg-white px-3 py-2"
+                        (input)="applyFilters(nameInput.value, groupSelect.value)"
+                    />
+                </label>
+
+                <label class="grid gap-1 text-sm font-medium text-slate-700">
+                    Group
+                    <select
+                     #groupSelect
+                     class="rounded-lg border border-slate-400 bg-white px-3 py-2"
+                     (change)="applyFilters(nameInput.value, groupSelect.value)"
+                    >
+                        <option value="">
+                            All groups
+                        </option>
+                        @for (group of groups; track group) {
+                            <option [value]="group">
+                                {{ group }}
+                            </option>
+
+                        }
+                    </select>
+                </label>
+            </div>
             <table 
                 mat-table 
                 matSort
