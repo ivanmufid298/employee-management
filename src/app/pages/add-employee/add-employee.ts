@@ -7,6 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { employeeGroups } from '../../employees/employee-data';
 import { EmployeeService } from '../../employees/employee.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-add-employee',
@@ -24,6 +25,7 @@ export class AddEmployee {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly employeeService = inject(EmployeeService);
+  private readonly snackbar = inject(MatSnackBar)
 
   get maxBirthDate(): string {
     return formatDate(new Date(), 'yyyy-MM-dd', 'id-ID') + 'T23:59';
@@ -76,6 +78,10 @@ export class AddEmployee {
       description: new Date(values.description).toISOString(), // Descnya bertipe datetime (?)
     });
 
+    this.snackbar.open('Success adding employee', '', {
+      duration: 4000,
+      panelClass: 'notice-create'
+    })
     void this.router.navigateByUrl('/employees');
   }
 }
