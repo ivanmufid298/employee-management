@@ -40,13 +40,20 @@ body {
 .notice-edit {
   @include mat.snack-bar-overrides((
     container-color: #fef08a,
-    supporting-text-color: #422006,
+    supporting-text-color: #ffffff,
   ));
 }
 
 .notice-delete {
   @include mat.snack-bar-overrides((
     container-color: #b91c1c,
+    supporting-text-color: #ffffff,
+  ));
+}
+
+.notice-create {
+  @include mat.snack-bar-overrides((
+    container-color: #1ace35,
     supporting-text-color: #ffffff,
   ));
 }

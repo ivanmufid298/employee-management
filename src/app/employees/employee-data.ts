@@ -34,7 +34,7 @@ export function createEmployees(): Employee[] {
         basicSalary: 5_000_000 + lastIndex * 750_000,
         status: id % 5 === 0 ? 'Inactive' : 'Active',
         group: employeeGroups[groupIndex],
-        description: '2026-01-01T00:00:00.000Z',
+        description: '2026-01-01T00:00:00.000Z', // Tipenya datetime (?)
       });
     }
   }
