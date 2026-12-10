@@ -36,3 +36,17 @@ body {
   margin: 0;
   height: 100%;
 }
+
+.notice-edit {
+  @include mat.snack-bar-overrides((
+    container-color: #fef08a,
+    supporting-text-color: #422006,
+  ));
+}
+
+.notice-delete {
+  @include mat.snack-bar-overrides((
+    container-color: #b91c1c,
+    supporting-text-color: #ffffff,
+  ));
+}

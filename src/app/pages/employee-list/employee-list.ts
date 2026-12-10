@@ -4,6 +4,8 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { employeeGroups } from '../../employees/employee-data';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Employee } from '../../employees/employee.model';
 
 @Component({
   imports: [
@@ -18,9 +20,10 @@ import { employeeGroups } from '../../employees/employee-data';
 export class EmployeeList implements AfterViewInit {
   private readonly employeeService = inject(EmployeeService);
   private readonly Employee = this.employeeService.getEmployees();
+  private readonly snackbar = inject(MatSnackBar);
 
   readonly groups = employeeGroups;
-  readonly columns = ['name', 'group', 'status'];
+  readonly columns = ['name', 'group', 'status', 'actions'];
   readonly dataSource = new MatTableDataSource(this.Employee);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -56,5 +59,14 @@ export class EmployeeList implements AfterViewInit {
     });
   
     this.paginator.firstPage();
+  }
+
+  showAction(action: 'Edit' | 'Delete', employee: Employee ): void {
+    const name = `${employee.firstName} ${employee.lastName}`;
+
+    this.snackbar.open(`${action} Selected for ${name}.`, '', {
+      duration: 4000,
+      panelClass: action === 'Edit' ? 'notice-edit' : 'notice-delete',
+    });
   }
 }

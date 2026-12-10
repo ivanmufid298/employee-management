@@ -91,6 +91,35 @@
                         </td>
                     </ng-container>
 
+                    <ng-container matColumnDef="actions">
+                        <th 
+                            mat-header-cell 
+                            *matHeaderCellDef>
+                            Actions
+                        </th>
+                        <td
+                            mat-cell 
+                            *matCellDef="let employee"
+                        >
+                            <div class="flex gap-2">
+                                <button 
+                                    type="button"
+                                    class="rounded px-2 py-2 font-medium text-blue-700 hover:bg-blue-50"
+                                    (click)="showAction('Edit', employee)"
+                                >
+                                    Edit
+                                </button>
+                                <button
+                                    type="button"
+                                    class="rounded px-2 py-2 font-medium text-red-700 hover:bg-red-50"
+                                    (click)="showAction('Delete', employee)"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+
                 <tr 
                     mat-header-row 
                     *matHeaderRowDef="columns">
