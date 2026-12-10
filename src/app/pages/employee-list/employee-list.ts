@@ -6,12 +6,14 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { employeeGroups } from '../../employees/employee-data';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Employee } from '../../employees/employee.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   imports: [
     MatTableModule, 
     MatPaginatorModule,
     MatSortModule,
+    RouterLink,
   ],
   selector: 'app-employee-list',
   styleUrl: './employee-list.css',

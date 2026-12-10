@@ -1,0 +1,196 @@
+<main class="mx-auto max-w-2xl px-4 py-8">
+    <h1 class="text-2xl font-semibold text-slate-900">
+        Add employee
+    </h1>
+    <form 
+        [formGroup]="form"
+        (ngSubmit)="save()"
+        class="mt-6 grid gap-x-4 gap-y-2 sm:grid-cols-2">
+        <mat-form-field appearance="outline">
+            <mat-label>
+                First name
+            </mat-label>
+            <input 
+                matInput 
+                formControlName="firstName" />
+            <mat-error>
+                Enter a first name.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>
+                Last name
+            </mat-label>
+            <input 
+                matInput 
+                formControlName="lastName" />
+            <mat-error>
+                Enter a last name.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>
+                Username
+            </mat-label>
+            <input 
+                matInput 
+                formControlName="username" />
+            <mat-error>
+                Enter a username.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input 
+                matInput 
+                type="email" 
+                formControlName="email" />
+            <mat-error>
+            @if (form.controls.email.hasError('required')) {
+                Enter an email address.
+            } @else {
+                Enter a valid email address.
+            }
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field 
+            appearance="outline" 
+            floatLabel="always">
+        <mat-label>
+            Birth date
+        </mat-label>
+            <input
+                #birthDateInput
+                matInput
+                type="datetime-local"
+                formControlName="birthDate"
+                [attr.max]="maxBirthDate"
+                (click)="birthDateInput.showPicker()"
+            />
+            <mat-error>
+                @if (form.controls.birthDate.hasError('invalidDate')) {
+                Choose today or an earlier date.
+                } @else {
+                Enter a birth date.
+                }
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>
+                Basic salary (IDR)
+            </mat-label>
+            <input 
+                matInput 
+                type="number" 
+                step="any" 
+                formControlName="basicSalary" />
+            <mat-error>
+                Enter a numeric salary.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>
+                Status
+            </mat-label>
+            <select 
+                matNativeControl 
+                formControlName="status">
+                <option value=""></option>
+                <option value="Active">
+                    Active
+                </option>
+                <option value="Inactive">
+                    Inactive
+                </option>
+            </select>
+            <mat-error>
+                Select a status.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>
+                Group
+            </mat-label>
+            <input
+                #groupInput
+                matInput
+                formControlName="group"
+                [matAutocomplete]="groupOptions"
+                (input)="filterGroups(groupInput.value)"
+            />
+
+            <mat-autocomplete
+                #groupOptions="matAutocomplete"
+                [requireSelection]="true"
+                (optionSelected)="filterGroups('')"
+            >
+                @for (group of filteredGroups; track group) {
+                <mat-option [value]="group">{{ group }}</mat-option>
+                } @empty {
+                <mat-option disabled>No matching groups</mat-option>
+                }
+            </mat-autocomplete>
+
+            <mat-error>
+                Select a group from the list.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field 
+            appearance="outline" 
+            floatLabel="always">
+            <mat-label>
+                Description (date and time)
+            </mat-label>
+            <input
+                #descriptionInput
+                matInput
+                type="datetime-local"
+                formControlName="description"
+                (click)="descriptionInput.showPicker()"
+            />
+            <mat-error>
+                Enter a date and time.
+            </mat-error>
+        </mat-form-field>
+
+        <!-- Kalau ternyata type desc nya text -->
+        <!-- <mat-form-field 
+            appearance="outline" 
+            class="sm:col-span-2">
+            <mat-label>
+                Description
+            </mat-label>
+            <textarea 
+                matInput 
+                formControlName="description" 
+                rows="3">
+            </textarea>
+            <mat-error>
+                Enter a description.
+            </mat-error>
+        </mat-form-field> -->
+
+        <div class="flex justify-end gap-3 sm:col-span-2">
+            <a
+                routerLink="/employees"
+                class="rounded-lg border border-slate-400 px-4 py-2 font-medium"
+            >
+                Cancel
+            </a>
+            <button
+                type="submit"
+                class="rounded-lg bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800"
+            >
+                Save
+            </button>
+        </div>
+    </form>
+</main>

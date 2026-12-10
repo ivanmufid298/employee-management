@@ -17,4 +17,12 @@ export class EmployeeService {
         localStorage.setItem(this.storageKey, JSON.stringify(employees));
         return employees;
     }
+
+    addEmployee(employee: Omit<Employee, 'id'>): void {
+        const employees = this.getEmployees();
+        const nextId = employees.reduce((max, item) => Math.max(max, item.id), 0) + 1;
+
+        employees.push({ ...employee, id: nextId });
+        localStorage.setItem(this.storageKey, JSON.stringify(employees));
+    }
 }
