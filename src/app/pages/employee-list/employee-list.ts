@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, inject, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, inject, OnInit, ViewChild } from '@angular/core';
 import { EmployeeService } from '../../employees/employee.service';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
@@ -6,7 +6,7 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { employeeGroups } from '../../employees/employee-data';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Employee } from '../../employees/employee.model';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
   imports: [
@@ -19,10 +19,18 @@ import { RouterLink } from '@angular/router';
   styleUrl: './employee-list.css',
   templateUrl: './employee-list.html',
 })
-export class EmployeeList implements AfterViewInit {
+export class EmployeeList implements OnInit, AfterViewInit {
   private readonly employeeService = inject(EmployeeService);
   private readonly Employee = this.employeeService.getEmployees();
   private readonly snackbar = inject(MatSnackBar);
+  private readonly route = inject(ActivatedRoute);
+
+  nameFilter = this.route.snapshot.queryParamMap.get('name') ?? '';
+  groupFilter = this.route.snapshot.queryParamMap.get('group') ?? '';
+
+  ngOnInit(): void {
+    this.applyFilters(this.nameFilter, this.groupFilter);
+  }
 
   readonly groups = employeeGroups;
   readonly columns = ['name', 'group', 'status', 'actions'];
@@ -50,6 +58,9 @@ export class EmployeeList implements AfterViewInit {
   }
 
   applyFilters(name: string, group: string) {
+    this.nameFilter = name;
+    this.groupFilter = group;
+
     const searchName = name.trim().toLowerCase();
 
     this.dataSource.data = this.Employee.filter((employee) => {
@@ -60,7 +71,7 @@ export class EmployeeList implements AfterViewInit {
       return matchesName && matchesGroup;
     });
   
-    this.paginator.firstPage();
+    this.paginator?.firstPage();
   }
 
   showAction(action: 'Edit' | 'Delete', employee: Employee ): void {
