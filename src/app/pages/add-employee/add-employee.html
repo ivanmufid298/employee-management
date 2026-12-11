@@ -144,8 +144,10 @@
         </mat-form-field>
 
         <mat-form-field 
-            appearance="outline" 
-            floatLabel="always">
+            appearance="outline"
+            floatLabel="always"
+            class="sm:col-span-2" 
+        >
             <mat-label>
                 Description (date and time)
             </mat-label>
@@ -178,16 +180,17 @@
             </mat-error>
         </mat-form-field> -->
 
-        <div class="flex justify-end gap-3 sm:col-span-2">
+        <div class="grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 sm:col-span-2 sm:flex sm:justify-end">
             <a
                 routerLink="/employees"
-                class="rounded-lg border border-slate-400 px-4 py-2 font-medium"
+                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 px-5 font-medium text-slate-700 hover:bg-slate-50"
             >
                 Cancel
             </a>
+
             <button
                 type="submit"
-                class="rounded-lg bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800"
+                class="min-h-11 rounded-lg bg-blue-700 px-5 font-medium text-white hover:bg-blue-800"
             >
                 Save
             </button>
