@@ -25,7 +25,7 @@ export class AddEmployee {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly employeeService = inject(EmployeeService);
-  private readonly snackbar = inject(MatSnackBar)
+  private readonly snackbar = inject(MatSnackBar);
 
   get maxBirthDate(): string {
     return formatDate(new Date(), 'yyyy-MM-dd', 'id-ID') + 'T23:59';
@@ -81,7 +81,7 @@ export class AddEmployee {
     this.snackbar.open('Success adding employee', '', {
       duration: 4000,
       panelClass: 'notice-create'
-    })
+    });
     void this.router.navigateByUrl('/employees');
   }
 }
