@@ -1,59 +1,40 @@
-# EmployeeManagement
+# Employee Management
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Mini Project untuk mencari, menambah, dan melihat detail karyawan. Saat pertama dibuka, sudah ada 100 contoh data karyawan. Data yang ditambahkan tersimpan di browser lewat `localStorage`, jadi aplikasi bisa langsung dicoba tanpa menyiapkan database.
 
-## Development server
+## Tech
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Menggunakan Angular 22, Angular Material, Tailwind CSS, Node.js `26.14.0` dan npm `11.21.3`.
 
 ```bash
-ng generate component component-name
+git clone https://github.com/ivanmufid298/employee-management.git
+cd employee-management
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Buka [aplikasi di browser](http://localhost:4200), lalu masuk dengan akun demo berikut.
+
+-> Username: `admin`
+-> Password: `admin123`
+
+## Start
+
+- Di daftar karyawan, coba cari `Ani` dan pilih grup `Finance`. Klik **Ani Putri** untuk melihat detail dan gajinya. Tekan **OK** untuk kembali. Nama dan grup yang tadi dipilih tetap terisi.
+- Klik **Add Employee**, lengkapi formulir, lalu tekan **Save**. Data karyawan baru tetap tersimpan saat halaman dimuat ulang di browser yang sama.
+- Untuk mengurutkan data, klik judul kolom **Name**, **Group**, atau **Status**. Jumlah karyawan per halaman bisa diubah di bawah tabel.
+- Tombol **Edit** dan **Delete** menampilkan contoh notifikasi. Data karyawan tetap sama.
+
+## Test and Build
+
+Jalankan semua tes satu kali dengan perintah berikut.
 
 ```bash
-ng generate --help
+npm test -- --watch=false
 ```
 
-## Building
-
-To build the project run:
+Untuk build projectnya:
 
 ```bash
-ng build
+npm run build
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
