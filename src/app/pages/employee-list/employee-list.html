@@ -24,6 +24,7 @@
                         placeholder="Search by name"
                         class="rounded-lg border border-slate-400 bg-white px-3 py-2"
                         (input)="applyFilters(nameInput.value, groupSelect.value)"
+                        [value]="nameFilter"
                     />
                 </label>
 
@@ -38,7 +39,10 @@
                             All groups
                         </option>
                         @for (group of groups; track group) {
-                            <option [value]="group">
+                            <option 
+                                [value]="group"
+                                [selected]="group === groupFilter"    
+                            >
                                 {{ group }}
                             </option>
 
@@ -62,9 +66,13 @@
                         <td 
                             mat-cell 
                             *matCellDef="let employee">
-                        <div class="font-medium">
-                            {{ employee.firstName }} {{ employee.lastName }}
-                        </div>
+                            <a
+                                [routerLink]="['/employees', employee.id]"
+                                class="font-medium text-blue-700 hover:underline"
+                                [queryParams]="{ name: nameFilter || null, group: groupFilter || null }"
+                            >
+                                {{ employee.firstName }} {{ employee.lastName }}
+                            </a>
                         <div class="text-sm text-slate-600">
                             {{ employee.email }}
                         </div>

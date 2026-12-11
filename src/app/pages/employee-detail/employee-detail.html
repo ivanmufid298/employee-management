@@ -1,0 +1,71 @@
+<main class="mx-auto max-w-2xl px-4 py-8">
+  @if (employee; as person) {
+    <h1 class="text-2xl font-semibold text-slate-900">
+      {{ person.firstName }} {{ person.lastName }}
+    </h1>
+    <p class="mt-1 text-slate-600">
+        {{ person.email }}
+    </p>
+    <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-slate-600">
+          Username
+        </dt>
+        <dd>
+          {{ person.username }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-600">
+          Group
+        </dt>
+        <dd>
+          {{ person.group }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-600">
+          Status
+        </dt>
+        <dd>
+          {{ person.status }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-600">
+          Birth date
+        </dt>
+        <dd>
+          {{ person.birthDate | date:'dd MMM yyyy':'UTC' }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-600">
+          Basic salary
+        </dt>
+        <dd>
+          Rp. {{ person.basicSalary | number:'1.2-2':'id-ID' }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-600">
+          Description
+        </dt>
+        <dd>
+          {{ person.description | date:'dd MMM yyyy, HH:mm' }}
+        </dd>
+      </div>
+    </dl>
+  } @else {
+    <h1 class="text-2xl font-semibold text-slate-900">
+        Employee not found
+    </h1>
+  }
+  <a
+    routerLink="/employees"
+    queryParamsHandling="preserve"
+    class="mt-6 inline-block rounded-lg bg-blue-700 px-5 py-2 font-medium text-white hover:bg-blue-800"
+  >
+    Back to employee
+  </a>
+</main>
