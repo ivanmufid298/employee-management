@@ -39,8 +39,8 @@ body {
 
 .notice-edit {
   @include mat.snack-bar-overrides((
-    container-color: #fef08a,
-    supporting-text-color: #ffffff,
+    container-color: #fef3c7,
+    supporting-text-color: #713f12,
   ));
 }
 
