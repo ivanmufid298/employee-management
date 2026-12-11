@@ -6,7 +6,8 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { employeeGroups } from '../../employees/employee-data';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Employee } from '../../employees/employee.model';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   imports: [
@@ -24,6 +25,8 @@ export class EmployeeList implements OnInit, AfterViewInit {
   private readonly Employee = this.employeeService.getEmployees();
   private readonly snackbar = inject(MatSnackBar);
   private readonly route = inject(ActivatedRoute);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   nameFilter = this.route.snapshot.queryParamMap.get('name') ?? '';
   groupFilter = this.route.snapshot.queryParamMap.get('group') ?? '';
@@ -81,5 +84,10 @@ export class EmployeeList implements OnInit, AfterViewInit {
       duration: 4000,
       panelClass: action === 'Edit' ? 'notice-edit' : 'notice-delete',
     });
+  }
+
+  signOut(): void {
+    this.auth.signOut();
+    void this.router.navigateByUrl('/login', { replaceUrl: true });
   }
 }
