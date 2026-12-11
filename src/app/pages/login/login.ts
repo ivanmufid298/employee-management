@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   imports: [
@@ -19,6 +20,7 @@ import { MatButtonModule } from '@angular/material/button';
 export class Login {
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
+  private readonly auth = inject(AuthService);
 
   readonly form = this.fb.nonNullable.group({
     username: ['', Validators.required],
@@ -35,7 +37,7 @@ export class Login {
 
     const { username, password } = this.form.getRawValue();
 
-    if (username.trim() !== 'admin' || password !== 'admin123') {
+    if (!this.auth.signIn(username, password)) {
       this.loginFailed = true;
       return;
     }
